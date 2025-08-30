@@ -1,0 +1,20 @@
+{
+  "name": "multiplayer-quiz-game",
+  "version": "1.0.0",
+  "description": "A free, self-hosted multiplayer quiz game similar to AirConsole",
+  "main": "index.js",
+  "scripts": {
+    "install-all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "dev": "concurrently \"npm run backend\" \"npm run frontend\"",
+    "backend": "cd backend && npm run dev",
+    "frontend": "cd frontend && npm start",
+    "build": "cd frontend && npm run build",
+    "start": "cd backend && npm start"
+  },
+  "devDependencies": {
+    "concurrently": "^7.6.0"
+  },
+  "keywords": ["quiz", "game", "multiplayer", "socket.io", "react", "node"],
+  "author": "Quiz Game Developer",
+  "license": "MIT"
+}
