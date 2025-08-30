@@ -1,9 +1,12 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { io } from 'socket.io-client';
 import QRCode from 'react-qr-code';
-import { Users, Play, Trophy, RefreshCw, Monitor, Smartphone, LogIn, Clock } from 'lucide-react';
+import { Users, Play, Trophy, RefreshCw, Monitor, Smartphone, LogIn, Clock, ArrowLeft } from 'lucide-react';
+import { getBackendURL, getFrontendURL } from '../utils/networkUtils';
 
-const ScreenPage = () => {
+const QuizGame = () => {
+  const navigate = useNavigate();
   const [socket, setSocket] = useState(null);
   const [roomCode, setRoomCode] = useState('');
   const [joinRoomCode, setJoinRoomCode] = useState('');
@@ -20,9 +23,9 @@ const ScreenPage = () => {
 
   useEffect(() => {
     // Connect to backend using computer's IP address for mobile access
-    const host = window.location.hostname === 'localhost' ? '192.168.0.106' : window.location.hostname;
-    const port = '3001'; // Backend port
-    const newSocket = io(`http://${host}:${port}`);
+    const backendURL = getBackendURL();
+    console.log('Connecting to backend:', backendURL);
+    const newSocket = io(backendURL);
     setSocket(newSocket);
 
     return () => {
@@ -136,10 +139,8 @@ const ScreenPage = () => {
 
   const getJoinUrl = () => {
     if (roomCode) {
-      // Use the computer's IP address instead of localhost for mobile access
-      const host = window.location.hostname === 'localhost' ? '192.168.0.106' : window.location.hostname;
-      const port = window.location.port || '3000';
-      return `http://${host}:${port}/join/${roomCode}`;
+      const frontendURL = getFrontendURL();
+      return `${frontendURL}/join/${roomCode}`;
     }
     return '';
   };
@@ -296,6 +297,17 @@ const ScreenPage = () => {
           </div>
           <h1 className="text-5xl font-bold text-gray-800 mb-4">Multiplayer Quiz Game</h1>
           <p className="text-xl text-gray-600">Host a quiz game or join an existing room!</p>
+          
+          {/* Back Button */}
+          <div className="mt-6">
+            <button
+              onClick={() => navigate('/')}
+              className="inline-flex items-center gap-2 text-gray-600 hover:text-gray-800 transition-colors px-4 py-2 rounded-lg hover:bg-gray-100"
+            >
+              <ArrowLeft className="w-5 h-5" />
+              Back to Games
+            </button>
+          </div>
         </div>
 
         {!roomCode ? (
@@ -432,4 +444,4 @@ const ScreenPage = () => {
   );
 };
 
-export default ScreenPage;
+export default QuizGame;

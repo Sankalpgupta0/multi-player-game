@@ -19,24 +19,167 @@
   }
 }
 
+/* Custom CSS for the runner game */
 @layer components {
+  .card {
+    @apply bg-white rounded-xl shadow-lg border border-gray-200 p-6;
+  }
+
   .btn-primary {
-    @apply bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 shadow-lg hover:shadow-xl;
+    @apply bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2;
   }
 
   .btn-secondary {
-    @apply bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 shadow-lg hover:shadow-xl;
+    @apply bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2;
   }
 
   .btn-success {
-    @apply bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 shadow-lg hover:shadow-xl;
-  }
-
-  .card {
-    @apply bg-white rounded-xl shadow-lg p-6 border border-gray-100;
+    @apply bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200 flex items-center justify-center gap-2;
   }
 
   .input-field {
     @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200;
+  }
+
+  /* Runner avatar animations */
+  .runner-avatar {
+    animation: runner-bounce 0.6s ease-in-out infinite alternate;
+  }
+
+  .runner-avatar.racing {
+    animation: runner-run 0.3s ease-in-out infinite;
+  }
+
+  .runner-avatar.finished {
+    animation: runner-celebrate 1s ease-in-out infinite;
+  }
+
+  @keyframes runner-bounce {
+    0% { transform: translateY(0px) scale(1); }
+    100% { transform: translateY(-2px) scale(1.05); }
+  }
+
+  @keyframes runner-run {
+    0% { transform: translateY(0px) rotate(0deg); }
+    25% { transform: translateY(-3px) rotate(-2deg); }
+    50% { transform: translateY(0px) rotate(0deg); }
+    75% { transform: translateY(-3px) rotate(2deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+  }
+
+  @keyframes runner-celebrate {
+    0% { transform: translateY(0px) rotate(0deg) scale(1); }
+    25% { transform: translateY(-5px) rotate(-5deg) scale(1.1); }
+    50% { transform: translateY(-8px) rotate(0deg) scale(1.2); }
+    75% { transform: translateY(-5px) rotate(5deg) scale(1.1); }
+    100% { transform: translateY(0px) rotate(0deg) scale(1); }
+  }
+
+  /* Track animations */
+  .track-lane {
+    background: linear-gradient(90deg, transparent 0%, rgba(59, 130, 246, 0.1) 50%, transparent 100%);
+    animation: track-flow 2s linear infinite;
+  }
+
+  @keyframes track-flow {
+    0% { background-position: -200px 0; }
+    100% { background-position: 200px 0; }
+  }
+
+  /* Finish line animation */
+  .finish-line {
+    animation: finish-glow 1.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes finish-glow {
+    0% { box-shadow: 0 0 10px rgba(245, 158, 11, 0.5); }
+    100% { box-shadow: 0 0 20px rgba(245, 158, 11, 0.8), 0 0 30px rgba(245, 158, 11, 0.6); }
+  }
+
+  /* Progress bar animation */
+  .progress-bar {
+    background: linear-gradient(90deg, #10b981 0%, #3b82f6 50%, #8b5cf6 100%);
+    background-size: 200% 100%;
+    animation: progress-flow 2s ease-in-out infinite;
+  }
+
+  @keyframes progress-flow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Swipe indicator animation */
+  .swipe-indicator {
+    animation: swipe-pulse 0.5s ease-in-out infinite;
+  }
+
+  @keyframes swipe-pulse {
+    0% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.05); }
+    100% { opacity: 0.3; transform: scale(1); }
+  }
+
+  /* Mobile controller specific styles */
+  .mobile-controller {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .touch-area {
+    background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 50%, #fef3c7 100%);
+    transition: all 0.2s ease-in-out;
+  }
+
+  .touch-area:active {
+    background: linear-gradient(135deg, #bfdbfe 0%, #c7d2fe 50%, #fde68a 100%);
+    transform: scale(0.98);
+  }
+
+  /* Race track specific styles */
+  .race-track {
+    background: linear-gradient(180deg, #dcfce7 0%, #dbeafe 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .race-track::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 49px,
+      rgba(156, 163, 175, 0.1) 50px,
+      rgba(156, 163, 175, 0.1) 51px
+    );
+    pointer-events: none;
+  }
+
+  /* Avatar position indicators */
+  .position-indicator {
+    animation: position-pulse 1s ease-in-out infinite;
+  }
+
+  @keyframes position-pulse {
+    0% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.1) rotate(180deg); }
+    100% { transform: scale(1) rotate(360deg); }
+  }
+
+  /* Winner celebration */
+  .winner-celebration {
+    animation: winner-bounce 0.8s ease-in-out infinite;
+  }
+
+  @keyframes winner-bounce {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-10px) scale(1.1); }
   }
 }

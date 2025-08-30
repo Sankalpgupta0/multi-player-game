@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { io } from 'socket.io-client';
 import { Users, Play, Trophy, Clock, CheckCircle, XCircle, Smartphone, Wifi, QrCode } from 'lucide-react';
+import { getBackendURL } from '../utils/networkUtils';
 
 const JoinPage = () => {
   const { roomCode } = useParams();
@@ -45,7 +46,9 @@ const JoinPage = () => {
   };
 
   useEffect(() => {
-    const newSocket = io();
+    const backendURL = getBackendURL();
+    console.log('Connecting to backend:', backendURL);
+    const newSocket = io(backendURL);
     setSocket(newSocket);
 
     return () => {
